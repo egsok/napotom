@@ -83,8 +83,12 @@ jobs:
       - name: Download ffmpeg
         run: |
           mkdir -p bin
-          curl -L "https://evermeet.cx/ffmpeg/getrelease/ffmpeg/7z" -o ffmpeg.7z
-          curl -L "https://evermeet.cx/ffmpeg/getrelease/ffprobe/7z" -o ffprobe.7z
+          # evermeet.cx removed its "getrelease" download API (410 Gone, Dec 2026);
+          # files are only served by direct link now, so the version is pinned.
+          # Newer release: see https://evermeet.cx/ffmpeg/ and bump FFMPEG_VER.
+          FFMPEG_VER=9.1
+          curl -fL "https://evermeet.cx/ffmpeg/ffmpeg-${FFMPEG_VER}.7z" -o ffmpeg.7z
+          curl -fL "https://evermeet.cx/ffmpeg/ffprobe-${FFMPEG_VER}.7z" -o ffprobe.7z
           7z x ffmpeg.7z -obin
           7z x ffprobe.7z -obin
           chmod +x bin/ffmpeg bin/ffprobe
