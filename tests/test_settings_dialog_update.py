@@ -57,6 +57,6 @@ def test_update_button_fits_every_caption_it_can_show(dialog, caption_key):
     from utils.i18n import tr
 
     button = dialog.check_updates_btn
-    button.setText(tr(caption_key).upper())
+    button.setText(tr(caption_key))
 
     assert button.minimumWidth() >= button.sizeHint().width()

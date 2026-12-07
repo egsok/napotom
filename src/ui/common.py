@@ -14,7 +14,7 @@ from PyQt6.QtWidgets import (
     QVBoxLayout, QWidget,
 )
 
-from ui.styles import COLORS, FONT_DISPLAY, FONT_MONO, FS_MONO
+from ui.styles import COLORS, FONT_BODY, FONT_DISPLAY, FONT_MONO, FS_BODY, FS_MONO
 from utils.i18n import tr
 
 
@@ -99,6 +99,18 @@ def mono_font(px: int = FS_MONO, weight: QFont.Weight = QFont.Weight.DemiBold,
     font.setPixelSize(px)
     font.setWeight(weight)
     font.setLetterSpacing(QFont.SpacingType.AbsoluteSpacing, tracking)
+    return font
+
+
+def button_font(px: int = FS_BODY) -> QFont:
+    """Button caption font: IBM Plex Sans 600, normal case, no tracking (D-17).
+
+    Buttons are actions, not captions: mono uppercase stays with labels and
+    statuses, so a button never reads as one more label in the row.
+    """
+    font = QFont(FONT_BODY)
+    font.setPixelSize(px)
+    font.setWeight(QFont.Weight.DemiBold)
     return font
 
 
@@ -542,8 +554,9 @@ class InkCheckBox(QCheckBox):
     """Square type sort that actually prints a mark when it is set.
 
     A bare magenta fill reads as a colour swatch: the box is inked but nothing
-    is struck on it. Checked = magenta fill plus a cream tick with a 1px violet
-    misregistration under it.
+    is struck on it. Checked = second-ink fill (violet_2) plus a cream tick
+    with a 1px violet misregistration under it. "On" is a state, and state is
+    the second ink's job; magenta stays with the screen's one action (D-17).
     """
 
     BOX = 18
@@ -583,7 +596,7 @@ class InkCheckBox(QCheckBox):
         checked = self.isChecked()
 
         if checked:
-            fill = QColor(COLORS["accent"] if enabled else COLORS["violet_ink"])
+            fill = QColor(COLORS["violet_2"] if enabled else COLORS["violet_ink"])
             painter.setPen(Qt.PenStyle.NoPen)
             painter.setBrush(fill)
             painter.drawRoundedRect(box, 2, 2)

@@ -13,7 +13,7 @@ from ui.widgets.queue_item_widget import QueueItemWidget
 from ui.styles import COLORS, FS_BODY, FS_DISPLAY, FS_META, FS_MONO
 from ui.common import (
     InkComboBox, KraftSheet, RegMark, apply_brand_titlebar, apply_optical_center,
-    display_font, ink_offset, mono_font, populate_quality_combo,
+    button_font, display_font, ink_offset, mono_font, populate_quality_combo,
 )
 from utils.config import config_manager
 from utils.helpers import open_folder
@@ -80,9 +80,9 @@ class MainWindow(QMainWindow):
         row.addWidget(self.url_input, stretch=1)
 
         # The screen's primary action carries a word, not a bare glyph: a fixed
-        # 44x44 square could not hold "+ ДОБАВИТЬ" in either language.
+        # 44x44 square could not hold "+ Добавить" in either language.
         self.add_btn = QPushButton(self._add_caption())
-        self.add_btn.setFont(mono_font(FS_MONO))
+        self.add_btn.setFont(button_font())
         self.add_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.add_btn.clicked.connect(self._on_add_clicked)
         row.addWidget(self.add_btn)
@@ -124,9 +124,9 @@ class MainWindow(QMainWindow):
         self.folder_label.installEventFilter(self)
         row.addWidget(self.folder_label, stretch=1)
 
-        self.folder_btn = QPushButton(tr("change_btn").upper())
+        self.folder_btn = QPushButton(tr("change_btn"))
         self.folder_btn.setObjectName("secondaryButton")
-        self.folder_btn.setFont(mono_font(FS_MONO))
+        self.folder_btn.setFont(button_font())
         self.folder_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.folder_btn.clicked.connect(self._on_folder_clicked)
         row.addWidget(self.folder_btn)
@@ -155,9 +155,9 @@ class MainWindow(QMainWindow):
         rule.setFixedHeight(1)
         row.addWidget(rule, stretch=1)
 
-        self.clear_done_btn = QPushButton(tr("clear_done_btn").upper())
+        self.clear_done_btn = QPushButton(tr("clear_done_btn"))
         self.clear_done_btn.setObjectName("linkButton")
-        self.clear_done_btn.setFont(mono_font(FS_MONO, QFont.Weight.Medium, 0.8))
+        self.clear_done_btn.setFont(button_font(FS_META))
         self.clear_done_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.clear_done_btn.clicked.connect(self._on_clear_done_clicked)
         self.clear_done_btn.setVisible(False)
@@ -217,16 +217,16 @@ class MainWindow(QMainWindow):
         row.setSpacing(9)
         row.addStretch()
 
-        self.open_folder_btn = QPushButton(tr("open_folder_btn").upper())
+        self.open_folder_btn = QPushButton(tr("open_folder_btn"))
         self.open_folder_btn.setObjectName("secondaryButton")
-        self.open_folder_btn.setFont(mono_font(FS_MONO))
+        self.open_folder_btn.setFont(button_font())
         self.open_folder_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.open_folder_btn.clicked.connect(self._on_open_folder_clicked)
         row.addWidget(self.open_folder_btn)
 
-        self.settings_btn = QPushButton(tr("settings_btn").upper())
+        self.settings_btn = QPushButton(tr("settings_btn"))
         self.settings_btn.setObjectName("secondaryButton")
-        self.settings_btn.setFont(mono_font(FS_MONO))
+        self.settings_btn.setFont(button_font())
         self.settings_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         row.addWidget(self.settings_btn)
 
@@ -278,7 +278,7 @@ class MainWindow(QMainWindow):
 
         self.subscribe_btn = QPushButton(tr("credits_subscribe"))
         self.subscribe_btn.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.subscribe_btn.setFont(mono_font(FS_MONO, QFont.Weight.Medium, 0.4))
+        self.subscribe_btn.setFont(button_font(FS_META))
         self.subscribe_btn.setStyleSheet(f"""
             QPushButton {{
                 background-color: transparent;
@@ -329,7 +329,7 @@ class MainWindow(QMainWindow):
     # --- actions ----------------------------------------------------------
     @staticmethod
     def _add_caption() -> str:
-        return "+ " + tr("add_btn").upper()
+        return "+ " + tr("add_btn")
 
     def _on_add_clicked(self):
         """Handle add button click."""
@@ -447,12 +447,12 @@ class MainWindow(QMainWindow):
         self.add_btn.setText(self._add_caption())
         self.quality_label.setText(tr("quality_label").rstrip(':').upper())
         self.save_to_label.setText(tr("save_to_label").rstrip(':').upper())
-        self.folder_btn.setText(tr("change_btn").upper())
+        self.folder_btn.setText(tr("change_btn"))
         self.queue_label.setText(tr("queue_title").upper())
-        self.clear_done_btn.setText(tr("clear_done_btn").upper())
+        self.clear_done_btn.setText(tr("clear_done_btn"))
         self.empty_label.setText(tr("empty_queue"))
-        self.open_folder_btn.setText(tr("open_folder_btn").upper())
-        self.settings_btn.setText(tr("settings_btn").upper())
+        self.open_folder_btn.setText(tr("open_folder_btn"))
+        self.settings_btn.setText(tr("settings_btn"))
 
         self.credits_label.setText(tr("credits_text"))
         self.subscribe_btn.setText(tr("credits_subscribe"))

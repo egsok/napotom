@@ -10,7 +10,7 @@ TRANSLATIONS = {
         'change_btn': 'Change',
         'queue_title': 'QUEUE',
         'add_btn': 'Add',
-        'clear_done_btn': 'clear done',
+        'clear_done_btn': 'Clear done',
         'empty_queue': 'Blank sheet so far — paste a link above and hit Add',
         'open_folder_btn': 'Open Folder',
         'settings_btn': 'Settings',
@@ -158,8 +158,8 @@ TRANSLATIONS = {
         'status_cancelled': 'Cancelled',
         'retry_tooltip': 'Retry download',
         'open_folder_tooltip': 'Open folder',
-        'item_retry': 'retry',
-        'item_folder': 'folder',
+        'item_retry': 'Retry',
+        'item_folder': 'Folder',
 
         # Download error messages (keys referenced by ERROR_PATTERNS)
         'err_cookie_copy': 'Cannot access browser cookies. Close browser or use cookies.txt file in Settings.',
@@ -206,7 +206,7 @@ TRANSLATIONS = {
 
         # Credits
         'credits_text': 'Made by AI 🤖 · checked by a human',
-        'credits_subscribe': 'subscribe → @neiroset_ne_vinovata',
+        'credits_subscribe': 'Subscribe → @neiroset_ne_vinovata',
         'credits_url': 'https://t.me/+GpZ_G6I4yl1jZDcy',
     },
 
@@ -219,7 +219,7 @@ TRANSLATIONS = {
         'change_btn': 'Изменить',
         'queue_title': 'ОЧЕРЕДЬ',
         'add_btn': 'Добавить',
-        'clear_done_btn': 'убрать готовые',
+        'clear_done_btn': 'Убрать готовые',
         'empty_queue': 'Пока пусто — вставь ссылку сверху и нажми «Добавить»',
         'open_folder_btn': 'Открыть папку',
         'settings_btn': 'Настройки',
@@ -367,8 +367,8 @@ TRANSLATIONS = {
         'status_cancelled': 'Отменено',
         'retry_tooltip': 'Повторить загрузку',
         'open_folder_tooltip': 'Открыть папку',
-        'item_retry': 'повторить',
-        'item_folder': 'папка',
+        'item_retry': 'Повторить',
+        'item_folder': 'Папка',
 
         # Download error messages (keys referenced by ERROR_PATTERNS)
         'err_cookie_copy': 'Нет доступа к cookies браузера. Закройте браузер или укажите файл cookies.txt в настройках.',
@@ -415,7 +415,7 @@ TRANSLATIONS = {
 
         # Credits
         'credits_text': 'Сделано ИИ 🤖 · проверено человеком',
-        'credits_subscribe': 'подписывайся → @neiroset_ne_vinovata',
+        'credits_subscribe': 'Подписывайся → @neiroset_ne_vinovata',
         'credits_url': 'https://t.me/+GpZ_G6I4yl1jZDcy',
     }
 }

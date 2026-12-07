@@ -405,9 +405,10 @@ QCheckBox::indicator {{
     background-color: {COLORS["paper_2"]};
 }}
 
+/* "on" is a state: second ink, not magenta (D-17) */
 QCheckBox::indicator:checked {{
-    background-color: {COLORS["accent"]};
-    border-color: {COLORS["accent"]};
+    background-color: {COLORS["violet_2"]};
+    border-color: {COLORS["violet_2"]};
 }}
 
 QCheckBox::indicator:hover {{
@@ -449,6 +450,8 @@ QMessageBox QPushButton {{
     border: 1px solid {COLORS["line_strong"]};
     border-radius: 4px;
     color: {COLORS["violet"]};
+    /* button captions are Plex Sans 600 (D-17); these get no setFont() */
+    font-weight: 600;
     padding: 8px 16px;
     min-width: 84px;
 }}

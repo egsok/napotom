@@ -11,7 +11,7 @@ from PyQt6.QtGui import QFont, QPainter
 from ui.styles import COLORS, FS_DISPLAY, FS_META, FS_MONO
 from ui.common import (
     InfoMark, InkCheckBox, InkComboBox, KraftSheet, SegmentedControl, apply_brand_titlebar,
-    mono_font, populate_quality_combo, update_prompt_text,
+    button_font, mono_font, populate_quality_combo, update_prompt_text,
 )
 from utils.config import config_manager
 from utils.logger import get_log_file_path
@@ -263,11 +263,11 @@ class SettingsDialog(QDialog):
         self._rows.append(row)
         return row
 
-    def _mono_button(self, text_key: str, object_name: str = "secondaryButton") -> QPushButton:
-        button = QPushButton(tr(text_key).upper())
+    def _button(self, text_key: str, object_name: str = "secondaryButton") -> QPushButton:
+        button = QPushButton(tr(text_key))
         if object_name:
             button.setObjectName(object_name)
-        button.setFont(mono_font(FS_MONO, QFont.Weight.DemiBold, 1.0))
+        button.setFont(button_font())
         return button
 
     def _build_general(self, body_layout: QVBoxLayout):
@@ -302,7 +302,7 @@ class SettingsDialog(QDialog):
         self.path_input = QLineEdit()
         self.path_input.setReadOnly(True)
         row.add_control(self.path_input, 1)
-        self.browse_btn = self._mono_button("browse_btn")
+        self.browse_btn = self._button("browse_btn")
         self.browse_btn.clicked.connect(self._browse_folder)
         row.add_control(self.browse_btn)
 
@@ -326,7 +326,7 @@ class SettingsDialog(QDialog):
         self.version_label.setObjectName("value")
         self.version_label.setFont(mono_font(FS_META, QFont.Weight.Medium, 0.6))
         row.add_control(self.version_label)
-        self.check_updates_btn = self._mono_button("check_now_btn")
+        self.check_updates_btn = self._button("check_now_btn")
         self.check_updates_btn.clicked.connect(self._check_updates)
         row.add_control(self.check_updates_btn)
 
@@ -372,10 +372,10 @@ class SettingsDialog(QDialog):
         self.cookie_file_input.setReadOnly(True)
         self.cookie_file_input.setPlaceholderText(tr("no_file_selected"))
         self.cookie_file_row.add_control(self.cookie_file_input, 1)
-        self.browse_cookies_btn = self._mono_button("browse_btn")
+        self.browse_cookies_btn = self._button("browse_btn")
         self.browse_cookies_btn.clicked.connect(self._browse_cookie_file)
         self.cookie_file_row.add_control(self.browse_cookies_btn)
-        self.clear_cookies_btn = self._mono_button("clear_btn", "dangerButton")
+        self.clear_cookies_btn = self._button("clear_btn", "dangerButton")
         self.clear_cookies_btn.clicked.connect(self._clear_cookie_file)
         self.cookie_file_row.add_control(self.clear_cookies_btn)
 
@@ -389,7 +389,7 @@ class SettingsDialog(QDialog):
         self.browser_combo.addItem("Brave", "brave")
         self.browser_combo.addItem("Opera", "opera")
         self.cookie_browser_row.add_control(self.browser_combo)
-        self.test_cookies_btn = self._mono_button("test_import_btn")
+        self.test_cookies_btn = self._button("test_import_btn")
         self.test_cookies_btn.clicked.connect(self._test_cookie_import)
         self.cookie_browser_row.add_control(self.test_cookies_btn)
 
@@ -411,7 +411,7 @@ class SettingsDialog(QDialog):
         self.log_path_value.setFont(mono_font(FS_META, QFont.Weight.Medium, 0.6))
         self.log_path_value.setToolTip(str(log_file) if log_file else "")
         row.add_control(self.log_path_value)
-        self.open_log_folder_btn = self._mono_button("open_folder_btn")
+        self.open_log_folder_btn = self._button("open_folder_btn")
         self.open_log_folder_btn.clicked.connect(self._open_log_folder)
         row.add_control(self.open_log_folder_btn)
 
@@ -432,13 +432,12 @@ class SettingsDialog(QDialog):
         buttons.setSpacing(10)
         buttons.addStretch()
 
-        self.cancel_btn = self._mono_button("cancel_btn")
-        self.cancel_btn.setFont(mono_font(FS_MONO, QFont.Weight.DemiBold, 1.2))
+        self.cancel_btn = self._button("cancel_btn")
         self.cancel_btn.clicked.connect(self.reject)
         buttons.addWidget(self.cancel_btn)
 
-        self.save_btn = QPushButton(tr("save_btn").upper())
-        self.save_btn.setFont(mono_font(FS_MONO, QFont.Weight.DemiBold, 1.2))
+        self.save_btn = QPushButton(tr("save_btn"))
+        self.save_btn.setFont(button_font())
         self.save_btn.clicked.connect(self._save_and_close)
         buttons.addWidget(self.save_btn)
 
@@ -465,9 +464,9 @@ class SettingsDialog(QDialog):
         original = button.text()
         widest = 0
         for key in ('check_now_btn', 'checking_btn', 'updating_btn'):
-            button.setText(tr(key).upper())
+            button.setText(tr(key))
             # Ask the button itself: font metrics miss the QSS padding and the
-            # per-character letter-spacing of the mono brand font
+            # width of the widest caption in the button font
             widest = max(widest, button.sizeHint().width())
         button.setText(original)
         button.setMinimumWidth(widest)
@@ -482,19 +481,19 @@ class SettingsDialog(QDialog):
         for row in self._rows:
             row.retranslate()
 
-        self.browse_btn.setText(tr("browse_btn").upper())
-        self.check_updates_btn.setText(tr("check_now_btn").upper())
+        self.browse_btn.setText(tr("browse_btn"))
+        self.check_updates_btn.setText(tr("check_now_btn"))
         self._fit_update_button()
-        self.open_log_folder_btn.setText(tr("open_folder_btn").upper())
+        self.open_log_folder_btn.setText(tr("open_folder_btn"))
         if not get_log_file_path():
             self.log_path_value.setText(tr("not_configured"))
         self.cookie_file_input.setPlaceholderText(tr("no_file_selected"))
-        self.browse_cookies_btn.setText(tr("browse_btn").upper())
-        self.clear_cookies_btn.setText(tr("clear_btn").upper())
+        self.browse_cookies_btn.setText(tr("browse_btn"))
+        self.clear_cookies_btn.setText(tr("clear_btn"))
         self.help_cookies_btn.setText(tr("how_to_export_cookies"))
-        self.test_cookies_btn.setText(tr("test_import_btn").upper())
-        self.cancel_btn.setText(tr("cancel_btn").upper())
-        self.save_btn.setText(tr("save_btn").upper())
+        self.test_cookies_btn.setText(tr("test_import_btn"))
+        self.cancel_btn.setText(tr("cancel_btn"))
+        self.save_btn.setText(tr("save_btn"))
 
         self.channel_info.setText(tr("ytdlp_channel_help"))
         self.channel_control.setOptions([
@@ -642,7 +641,7 @@ class SettingsDialog(QDialog):
         self._updating = updating
         self.check_updates_btn.setEnabled(not updating)
         self.check_updates_btn.setText(
-            tr("updating_btn" if updating else "check_now_btn").upper()
+            tr("updating_btn" if updating else "check_now_btn")
         )
         self.save_btn.setEnabled(not updating)
         self.cancel_btn.setEnabled(not updating)
@@ -654,13 +653,13 @@ class SettingsDialog(QDialog):
     def _check_updates(self):
         """Check for yt-dlp updates."""
         self.check_updates_btn.setEnabled(False)
-        self.check_updates_btn.setText(tr("checking_btn").upper())
+        self.check_updates_btn.setText(tr("checking_btn"))
         self._updater.check_for_updates()
 
     def _on_update_available(self, current: str, latest: str):
         """Handle update available signal."""
         self.check_updates_btn.setEnabled(True)
-        self.check_updates_btn.setText(tr("check_now_btn").upper())
+        self.check_updates_btn.setText(tr("check_now_btn"))
         reply = QMessageBox.question(
             self, tr("update_available_title"),
             update_prompt_text(self._updater, current, latest),
@@ -673,13 +672,13 @@ class SettingsDialog(QDialog):
     def _on_already_up_to_date(self, version: str):
         """Handle already up to date signal."""
         self.check_updates_btn.setEnabled(True)
-        self.check_updates_btn.setText(tr("check_now_btn").upper())
+        self.check_updates_btn.setText(tr("check_now_btn"))
         QMessageBox.information(self, tr("up_to_date_title"), tr("up_to_date_message", version=version))
 
     def _on_check_skipped(self):
         """Handle check skipped signal (update already installed, pending restart)."""
         self.check_updates_btn.setEnabled(True)
-        self.check_updates_btn.setText(tr("check_now_btn").upper())
+        self.check_updates_btn.setText(tr("check_now_btn"))
         QMessageBox.information(
             self, tr("update_complete_title"), tr("update_pending_restart_message")
         )
@@ -687,7 +686,7 @@ class SettingsDialog(QDialog):
     def _on_check_failed(self, error: str):
         """Handle check failed signal."""
         self.check_updates_btn.setEnabled(True)
-        self.check_updates_btn.setText(tr("check_now_btn").upper())
+        self.check_updates_btn.setText(tr("check_now_btn"))
         QMessageBox.warning(self, tr("update_check_failed_title"), tr("update_check_failed_message", error=error))
 
     def _on_update_result(self, success: bool, message: str):
@@ -758,8 +757,8 @@ class SettingsDialog(QDialog):
         steps.setStyleSheet(f"color: {COLORS['prose']};")
         layout.addWidget(steps)
 
-        ext_btn = QPushButton(tr("open_extension_page").upper())
-        ext_btn.setFont(mono_font(FS_MONO, QFont.Weight.DemiBold, 1.0))
+        ext_btn = QPushButton(tr("open_extension_page"))
+        ext_btn.setFont(button_font())
         ext_btn.clicked.connect(lambda: webbrowser.open(
             "https://chromewebstore.google.com/detail/get-cookiestxt-locally/cclelndahbckbenkjhflpdbgdldlbecc"
         ))
@@ -775,9 +774,9 @@ class SettingsDialog(QDialog):
         rule.setFixedHeight(1)
         layout.addWidget(rule)
 
-        close_btn = QPushButton(tr("close_btn").upper())
+        close_btn = QPushButton(tr("close_btn"))
         close_btn.setObjectName("secondaryButton")
-        close_btn.setFont(mono_font(FS_MONO, QFont.Weight.DemiBold, 1.2))
+        close_btn.setFont(button_font())
         close_btn.clicked.connect(dialog.accept)
         layout.addWidget(close_btn, alignment=Qt.AlignmentFlag.AlignRight)
 

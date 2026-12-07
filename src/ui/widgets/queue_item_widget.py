@@ -11,7 +11,7 @@ from core.queue import QueueItem, QueueItemStatus
 from ui.styles import (
     CANCEL_BTN, COLORS, FONT_BODY, FS_BODY, FS_DISPLAY, FS_META, FS_MONO,
 )
-from ui.common import TaktDots, display_font, folder_icon, ink_offset, mono_font
+from ui.common import TaktDots, button_font, display_font, folder_icon, ink_offset, mono_font
 from utils.helpers import open_folder
 from utils.i18n import tr
 
@@ -79,7 +79,7 @@ class QueueItemWidget(QWidget):
 
         self.retry_btn = QPushButton()
         self.retry_btn.setObjectName("kraftActionMag")
-        self.retry_btn.setFont(mono_font(FS_MONO, QFont.Weight.DemiBold, 1.0))
+        self.retry_btn.setFont(button_font(FS_META))
         self.retry_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.retry_btn.setToolTip(tr("retry_tooltip"))
         self.retry_btn.clicked.connect(lambda: self.retry_clicked.emit(self.item.id))
@@ -88,7 +88,7 @@ class QueueItemWidget(QWidget):
 
         self.folder_btn = QPushButton()
         self.folder_btn.setObjectName("kraftAction")
-        self.folder_btn.setFont(mono_font(FS_MONO, QFont.Weight.DemiBold, 1.0))
+        self.folder_btn.setFont(button_font(FS_META))
         self.folder_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.folder_btn.setIcon(folder_icon())
         self.folder_btn.setIconSize(QSize(15, 12))
@@ -189,9 +189,10 @@ class QueueItemWidget(QWidget):
         )
 
     def _retranslate_buttons(self):
-        """Set localized uppercase captions on the mono action buttons."""
-        self.retry_btn.setText("↻ " + tr("item_retry").upper())
-        self.folder_btn.setText(tr("item_folder").upper())
+        """Set localized captions on the action buttons."""
+        self.retry_btn.setText("↻ " + tr("item_retry"))
+        # a space between the drawn folder and the word, as the retry arrow has
+        self.folder_btn.setText(" " + tr("item_folder"))
         self._measure_columns()
 
     def _measure_columns(self):
